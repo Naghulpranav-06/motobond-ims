@@ -1,0 +1,458 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F5F4F0;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --text: #0B0F17;
+  --text-muted: #475569;
+  --border: #E2E8F0;
+  --accent: #FF4D1C;
+  --accent-soft: rgba(255, 77, 28, 0.12);
+  --danger: #DC2626;
+  --success: #059669;
+}
+
+html.dark {
+  --bg: #0B0F17;
+  --surface: #111827;
+  --surface-2: #1E293B;
+  --text: #F5F4F0;
+  --text-muted: #94A3B8;
+  --border: #334155;
+  --accent: #FF5C33;
+  --accent-soft: rgba(255, 92, 51, 0.18);
+  --danger: #F87171;
+  --success: #34D399;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+table, td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono, code, pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Architectural Millimeter-Grid Surface on Warm Titanium (#F5F4F0) */
+.bg-millimeter-grid {
+  background-color: #F5F4F0;
+  background-image:
+    linear-gradient(to right, rgba(11, 15, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(11, 15, 23, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 23, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+html.dark .bg-millimeter-grid {
+  background-color: #0B0F17;
+  background-image:
+    linear-gradient(to right, rgba(245, 244, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(245, 244, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.08) 1px, transparent 1px);
+}
+
+/* Reusable Interactive Precision Buttons with Diagonal Metallic Sheen */
+.btn-signal,
+.btn-obsidian,
+.btn-titanium {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-signal::after,
+.btn-obsidian::after,
+.btn-titanium::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 70%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-signal:hover::after,
+.btn-obsidian:hover::after,
+.btn-titanium:hover::after {
+  left: 150%;
+}
+
+.btn-signal:hover:not(:disabled),
+.btn-obsidian:hover:not(:disabled),
+.btn-titanium:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-signal:active,
+.btn-obsidian:active,
+.btn-titanium:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-signal:hover:not(:disabled),
+  .btn-obsidian:hover:not(:disabled),
+  .btn-titanium:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+.btn-signal {
+  background-color: #FF4D1C;
+  color: #FFFFFF;
+}
+
+.btn-signal:hover:not(:disabled) {
+  background-color: #E03E10;
+  box-shadow: 0 8px 20px -6px rgba(255, 77, 28, 0.45);
+}
+
+.btn-obsidian {
+  background-color: #0B0F17;
+  color: #FFFFFF;
+}
+
+.btn-obsidian:hover:not(:disabled) {
+  background-color: #182030;
+  box-shadow: 0 8px 20px -6px rgba(11, 15, 23, 0.4);
+}
+
+.btn-titanium {
+  background-color: #FFFFFF;
+  color: #0B0F17;
+  border: 1px solid #D6D3CB;
+}
+
+.btn-titanium:hover:not(:disabled) {
+  background-color: #F5F4F0;
+  border-color: #0B0F17;
+}
+
+.btn-icon {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-signal:hover .btn-icon,
+.btn-obsidian:hover .btn-icon,
+.btn-titanium:hover .btn-icon {
+  transform: translateX(3px);
+}
+
+/* Interactive Corner Tape-Peel Accent Card */
+.tape-peel-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.tape-peel-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, #F5F4F0 48%, #E2E0D8 50%, #D4D1C7 100%);
+  border-bottom-left-radius: 6px;
+  box-shadow: -2px 2px 5px rgba(11, 15, 23, 0.08);
+  transition:
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 260ms ease,
+    box-shadow 260ms ease;
+  pointer-events: none;
+}
+
+.tape-peel-card:hover .tape-peel-corner {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(225deg, #F5F4F0 46%, #FF4D1C 49%, #D9380D 100%);
+  box-shadow: -4px 4px 10px rgba(255, 77, 28, 0.28);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-Reveal Section Transitions */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Enquiry Success Checkmark Animation */
+@keyframes drawCircle {
+  from {
+    stroke-dashoffset: 166;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: drawCircle 500ms cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.animate-checkmark-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 320ms 300ms cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-checkmark-circle,
+  .animate-checkmark-path,
+  .animate-toast-in {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .btn-signal::after,
+  .btn-obsidian::after,
+  .btn-titanium::after {
+    display: none !important;
+  }
+}
+
+/* Dark Mode Surfaces, Buttons, Form Controls & Scrollbars */
+html.dark .btn-titanium {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.dark .btn-titanium:hover:not(:disabled) {
+  background-color: #293548;
+  border-color: #475569;
+}
+
+html.dark .btn-obsidian {
+  background-color: #1E293B;
+  color: #F5F4F0;
+  border: 1px solid #334155;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']),
+html.dark select,
+html.dark textarea {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark select:-webkit-autofill,
+html.dark textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0px 1000px var(--surface-2) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+html.dark .bg-white {
+  background-color: var(--surface);
+}
+
+html.dark .bg-\[\#F6F8FB\],
+html.dark .bg-\[\#F5F4F0\],
+html.dark .bg-slate-50 {
+  background-color: var(--surface-2);
+}
+
+html.dark .text-\[\#0B0F17\],
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: var(--text);
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: var(--text-muted);
+}
+
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-slate-200,
+html.dark .border-slate-100 {
+  border-color: var(--border);
+}
+
+.dark tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #motobond-thermal-label,
+  #motobond-thermal-label *,
+  #motobond-datasheet-print,
+  #motobond-datasheet-print *,
+  #motobond-admin-report,
+  #motobond-admin-report * {
+    visibility: visible !important;
+  }
+
+  .print-hide,
+  header,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  #motobond-admin-report {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    color: #0B0F17 !important;
+  }
+
+  #motobond-thermal-label {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 12mm auto !important;
+    width: 100mm !important;
+    height: auto !important;
+    border: 2px solid #0B0F17 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+
+  #motobond-datasheet-print {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 10mm auto !important;
+    width: 180mm !important;
+    max-width: 100% !important;
+    border: 1.5px solid #0B0F17 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    padding: 8mm !important;
+  }
+
+  html.dark body,
+  html.dark #motobond-admin-report,
+  html.dark #motobond-datasheet-print {
+    background: #FFFFFF !important;
+    color: #0B0F17 !important;
+  }
+}

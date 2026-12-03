@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17'/%3E%3Ccircle cx='30' cy='32' r='18' fill='%23FF4D1C'/%3E%3Ccircle cx='30' cy='32' r='8' fill='%230B0F17'/%3E%3Cpath d='M30 50h22v-6H30z' fill='%23F5F4F0'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('motobond_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary Technical SEO -->
+    <title>
+      Motobond Industries | Precision Automotive Adhesive Tapes for Tier 1 &amp; Tier 2 Suppliers
+    </title>
+    <meta
+      name="description"
+      content="Motobond Industries engineers and precision-slits Acrylic Foam, VHB Structural, Harness Cloth, Thermal Foil, Masking, and NVH Damping tapes for Tier 1 and Tier 2 automotive OEMs."
+    />
+    <meta
+      name="keywords"
+      content="Motobond Industries, automotive adhesive tapes, VHB structural tape, acrylic foam tape, wire harness cloth tape, thermal foil shielding tape, NVH damping tape, precision tape slitting"
+    />
+    <meta name="author" content="Motobond Industries" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://motobond-industries.example.com/" />
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Motobond Industries" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Motobond Industries | Precision Automotive Adhesive Tapes"
+    />
+    <meta
+      property="og:description"
+      content="High-performance bonding, thermal shielding, wire-harness, and NVH tape solutions with roll-level traceability and +/-0.1mm slitting for Tier 1 & Tier 2 automotive suppliers."
+    />
+    <meta property="og:url" content="https://motobond-industries.example.com/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Motobond Industries | Precision Automotive Adhesive Tapes"
+    />
+    <meta
+      name="twitter:description"
+      content="Automotive-grade Acrylic Foam, VHB Structural, Harness Cloth, Thermal Foil, Masking, and NVH Damping tapes from Motobond Industries."
+    />
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Search Console Verification (uncomment and replace with your verification token) -->
+    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" /> -->
+
+    <!-- Google Analytics 4 (gtag.js) Integration (set VITE_GA_MEASUREMENT_ID in env) -->
+    <script>
+      (function () {
+        var gaId = '%VITE_GA_MEASUREMENT_ID%';
+        if (!gaId || gaId.indexOf('%') === 0) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId, { anonymize_ip: true });
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F4F0] text-[#0B0F17] antialiased selection:bg-[#FF4D1C] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
